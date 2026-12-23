@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CYVERION Module 2 — Active Vulnerability Agents. Real-time, live-target testing agents for XSS, SQL Injection, CSRF, IDOR, Path Traversal, Auth/Authz, SSRF, Upload, and Security Misconfiguration.">
+<title>CYVERION — Module 2: Active Vulnerability Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<base href="/">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/recon.css">
+<link rel="stylesheet" href="/css/module2.css">
+<link rel="stylesheet" href="/css/module-flow.css">
+<script src="/js/auth-guard.js"></script>
+<script>AuthGuard.enforceRole(['penetration tester', 'pentester', 'developer', 'security analyst', 'student', 'admin', 'administrator', 'user']);</script>
+</head>
+<body>
+
+<div class="grid"></div>
+<div id="particles"></div>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="topbar glass-header">
+  <nav class="navbar w-100 d-flex align-items-center justify-content-between">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div class="brand-text">
+        <span class="brand-name">CYVERION</span>
+        <span class="brand-sub">Module 2 — Active Vulnerability Agents</span>
+      </div>
+    </div>
+    <ul class="topnav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li id="navLoginLink"><a href="login.html">Login</a></li>
+      <li id="navRegisterLink"><a href="register.html">Register</a></li>
+      <li><a href="recon.html">Recon</a></li>
+      <li><a href="module2.html" class="active">Module 2</a></li>
+      <li><a href="developer.html">Developer</a></li>
+      <li><a href="github-publish.html?origin=module2.html" id="navGithubHubLink"><i class="fa-brands fa-github me-1"></i>GitHub Hub</a></li>
+      <li><a href="pipeline.html">CI/CD Pipeline</a></li>
+      <li id="adminLink" style="display:none"><a href="admin.html">Admin</a></li>
+      <li><a href="#" id="logoutLink">Logout</a></li>
+    </ul>
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="oneClickPushTopBtn" class="btn-launch" disabled style="padding:6px 14px; font-size:11.5px; background:linear-gradient(90deg, #444c56, #2d333b); border:1px solid rgba(255,255,255,0.1); box-shadow:none; display:flex; align-items:center; gap:6px; cursor:not-allowed; opacity:0.5; color:#8b9bb4; transition:all 0.3s ease;" title="Please upload a project folder, run Module 2 scan, and auto-fix any vulnerabilities before pushing to GitHub">
+        <i class="fa-brands fa-github"></i> ⚡ 1-Click Push
+      </button>
+      <button type="button" id="reviewPushTopBtn" class="btn-ghost" disabled style="padding:6px 14px; font-size:11.5px; border:1px solid rgba(0,243,255,0.25); color:#8b9bb4; display:flex; align-items:center; gap:6px; cursor:not-allowed; opacity:0.5; transition:all 0.3s ease;" title="Please upload a project folder, run Module 2 scan, and auto-fix any vulnerabilities before pushing to GitHub">
+        <i class="fa-solid fa-sliders"></i> Review &amp; Push
+      </button>
+      <div class="theme-switch" id="themeSwitch" title="Switch console theme">
+        <button type="button" class="theme-btn" data-theme-btn="classic"><i class="fa-solid fa-sliders"></i></button>
+        <button type="button" class="theme-btn" data-theme-btn="hacker"><i class="fa-solid fa-terminal"></i></button>
+        <button type="button" class="theme-btn" data-theme-btn="ceo"><i class="fa-solid fa-briefcase"></i></button>
+      </div>
+      <div class="topbar-status" id="pipelineStatus">
+        <span class="status-dot idle" id="statusDot"></span>
+        <span id="statusLabel" class="font-mono">Idle — awaiting target</span>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div id="cyvModuleStepperHost"></div>
+
+<!-- ================= CYVERION 2.0 MODE SELECTOR TABS ================= -->
+<nav class="module2-nav-tabs" id="module2NavTabs" role="tablist">
+  <button type="button" class="m2-tab-btn active" data-m2tab="tab-scanner">
+    <i class="fa-solid fa-radar me-1"></i> 1. AI Vulnerability Scanner
+  </button>
+  <button type="button" class="m2-tab-btn" data-m2tab="tab-analyzer">
+    <i class="fa-solid fa-code me-1"></i> 2. 7-Layer Code Analyzer
+  </button>
+  <button type="button" class="m2-tab-btn" data-m2tab="tab-training">
+    <i class="fa-solid fa-brain me-1"></i> 3. AI Training Studio (2.0)
+  </button>
+  <button type="button" class="m2-tab-btn" data-m2tab="tab-metrics">
+    <i class="fa-solid fa-chart-line me-1"></i> 4. Model Benchmark &amp; Metrics
+  </button>
+</nav>
+
+<div class="m2-panel" id="panel-scanner">
+<main class="layout">
+
+  <!-- LEFT: Agent constellation -->
+  <aside class="agent-rail glass-panel" aria-label="Agent pipeline">
+    <div class="rail-line" id="railLine">
+      <div class="rail-line-glow"></div>
+    </div>
+    <div class="rail-header">
+      <span class="rail-header-icon">◈</span>
+      <span>Active Agents</span>
+    </div>
+    <ol class="agent-list" id="agentList">
+      <li class="agent-node" data-agent="mapper">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">00</span>
+          <span class="node-name">Target Mapper</span>
+          <span class="node-desc">Crawls the live site for real forms &amp; params</span>
+        </div>
+      </li>
+      <li class="agent-node" data-agent="xss">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">01</span>
+          <span class="node-name">XSS Agent</span>
+          <span class="node-desc">Reflected XSS — 8 technique families</span>
+        </div>
+      </li>
+      <li class="agent-node" data-agent="sqli">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">02</span>
+          <span class="node-name">SQL Injection Agent</span>
+          <span class="node-desc">Error-based, boolean-blind, time-blind</span>
+        </div>
+      </li>
+      <li class="agent-node" data-agent="csrf">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">03</span>
+          <span class="node-name">CSRF Agent</span>
+          <span class="node-desc">Missing tokens &amp; cookie SameSite</span>
+        </div>
+      </li>
+      <li class="agent-node" data-agent="idor">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">04</span>
+          <span class="node-name">IDOR Agent</span>
+          <span class="node-desc">Object reference tampering</span>
+        </div>
+      </li>
+      <li class="agent-node" data-agent="path_traversal">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">05</span>
+          <span class="node-name">Path Traversal Agent</span>
+          <span class="node-desc">../../etc/passwd style LFI payloads</span>
+        </div>
+      </li>
+      <li class="agent-node" data-agent="auth">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">06</span>
+          <span class="node-name">Auth &amp; Authz Agent</span>
+          <span class="node-desc">Cookies, JWT, exposed admin paths, enum</span>
+        </div>
+      </li>
+      <li class="agent-node" data-agent="ssrf_upload">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">07</span>
+          <span class="node-name">SSRF &amp; Upload Agent</span>
+          <span class="node-desc">Internal-target SSRF, unrestricted upload</span>
+        </div>
+      </li>
+      <li class="agent-node" data-agent="misconfig">
+        <div class="node-dot"><div class="node-dot-inner"></div></div>
+        <div class="node-body">
+          <span class="node-index">08</span>
+          <span class="node-name">Misconfiguration Agent</span>
+          <span class="node-desc">Headers, exposed files, CORS, methods</span>
+        </div>
+      </li>
+    </ol>
+    <p class="rail-note">⚠ Active testing — only scan targets you own or are explicitly authorized to test.</p>
+  </aside>
+
+  <!-- CENTER: Console -->
+  <section class="console" aria-label="Scan console">
+    <form id="module2Form" class="scan-form glass-card">
+      <div class="form-glow"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 8px 14px; background: rgba(0, 243, 255, 0.06); border: 1px solid rgba(0, 243, 255, 0.25); border-radius: 8px; font-size: 12px;">
+        <span style="color: #00f3ff; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+          <i class="fa-solid fa-brain"></i> CYVERION Trained AI Engine: <span id="aiModelStatusText" style="color: #00ff80;">Active (100% Offline · No API Key Needed)</span>
+        </span>
+        <span id="aiModelClassesBadge" style="background: rgba(0, 255, 128, 0.12); border: 1px solid rgba(0, 255, 128, 0.35); color: #00ff80; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;">11 VAPT Classes Loaded</span>
+      </div>
+      <div class="field-group">
+        <label for="targetInput">Target URL <span class="optional">(optional if you upload a project folder below)</span></label>
+        <input type="text" id="targetInput" name="target" placeholder="https://your-authorized-target.com">
+        <span class="input-error-tip" id="targetErrorTip"></span>
+      </div>
+
+      <div class="field-group">
+        <label>Project folder <span class="optional">(optional — get exact file/line + suggested fix for each finding)</span></label>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+          <input type="file" id="fileInput" multiple hidden>
+          <div class="dropzone-inner">
+            <span class="dropzone-icon">⌁</span>
+            <span class="dropzone-text">Drop a folder or click to select source code to scan</span>
+            <div class="dropzone-buttons">
+              <button type="button" id="pickFolderBtn" class="btn-ghost">Choose Folder</button>
+              <button type="button" id="pickFilesBtn" class="btn-ghost">Choose Files</button>
+            </div>
+            <span class="dropzone-count" id="fileCount"></span>
+          </div>
+        </div>
+        <span class="input-error-tip" id="folderErrorTip"></span>
+      </div>
+
+      <!-- Project Architecture & Metadata HUD -->
+      <div class="project-hud" id="projectHud" style="display: none;">
+        <div class="hud-title"><i class="fa-solid fa-microchip"></i> Project Architecture Detected</div>
+        <div class="hud-tags" id="projectHudTags">
+          <!-- Populated dynamically: Languages, Frameworks, Endpoints, Tree stats -->
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Remediation Mode</label>
+        <div class="autofix-mode-selector" id="autofixModeSelector">
+          <label class="mode-radio-label">
+            <input type="radio" name="remediationMode" value="manual" checked>
+            <span><i class="fa-solid fa-user-check"></i> Manual (Approve Each)</span>
+          </label>
+          <label class="mode-radio-label">
+            <input type="radio" name="remediationMode" value="assisted">
+            <span><i class="fa-solid fa-handshake-angle"></i> Assisted (Pre-Verify)</span>
+          </label>
+          <label class="mode-radio-label">
+            <input type="radio" name="remediationMode" value="automatic">
+            <span><i class="fa-solid fa-bolt-auto"></i> Autonomous (Auto-Fix &amp; Verify)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Agents to run <span class="optional">(none selected = run all 8)</span></label>
+        <div class="agent-picker" id="agentPicker">
+          <label class="checkbox agent-pick"><input type="checkbox" value="xss" checked><span>XSS</span></label>
+          <label class="checkbox agent-pick"><input type="checkbox" value="sqli" checked><span>SQL Injection</span></label>
+          <label class="checkbox agent-pick"><input type="checkbox" value="csrf" checked><span>CSRF</span></label>
+          <label class="checkbox agent-pick"><input type="checkbox" value="idor" checked><span>IDOR</span></label>
+          <label class="checkbox agent-pick"><input type="checkbox" value="path_traversal" checked><span>Path Traversal</span></label>
+          <label class="checkbox agent-pick"><input type="checkbox" value="auth" checked><span>Auth &amp; Authz</span></label>
+          <label class="checkbox agent-pick"><input type="checkbox" value="ssrf_upload" checked><span>SSRF &amp; Upload</span></label>
+          <label class="checkbox agent-pick"><input type="checkbox" value="misconfig" checked><span>Misconfiguration</span></label>
+        </div>
+      </div>
+
+      <div class="field-group inline">
+        <label class="checkbox">
+          <input type="checkbox" id="aggressiveCheck">
+          <span>Aggressive mode — test every discovered parameter, not just likely-relevant ones (slower, more thorough)</span>
+        </label>
+      </div>
+
+      <div class="field-group inline">
+        <label class="checkbox">
+          <input type="checkbox" id="authorizedCheck">
+          <span>I confirm I own this target or am explicitly authorized to actively test it. <span class="optional">(required only if a Target URL is set — a source-code-only scan doesn't touch a live target.)</span></span>
+        </label>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: center; width: 100%;">
+        <button type="submit" class="btn-launch" id="launchBtn" style="flex: 1;">
+          <span class="btn-launch-icon">▶</span> Launch Active Scan
+        </button>
+        <button type="button" class="btn-stop" id="stopBtn" style="display: none; padding: 12px 20px; font-weight: 700; border-radius: 999px; background: rgba(255, 23, 68, 0.16); border: 1px solid #ff1744; color: #ff5277; cursor: pointer; transition: all 0.2s ease;">
+          <i class="fa-solid fa-stop me-1"></i> Stop Scan
+        </button>
+      </div>
+    </form>
+
+    <!-- LIVE EXECUTION FLOW & PROGRESS (0% -> 100%) -->
+    <div class="execution-flow-panel glass-card" id="executionFlowPanel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span class="live-flow-beacon" id="liveFlowBeacon"></span>
+          <span style="font-family: var(--font-display, 'Orbitron', sans-serif); font-size: 13px; font-weight: 700; letter-spacing: 0.05em; color: #00f3ff; display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-shield-halved"></i> LIVE EXECUTION FLOW
+          </span>
+          <span id="activeStageBadge" style="font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(0, 243, 255, 0.12); border: 1px solid rgba(0, 243, 255, 0.3); color: #00f3ff; font-family: var(--font-mono, monospace);">
+            STANDBY
+          </span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <button type="button" id="flowStopBtn" style="display: none; padding: 3px 12px; font-size: 11px; font-weight: 600; border-radius: 6px; background: rgba(255, 23, 68, 0.18); border: 1px solid #ff1744; color: #ff5277; cursor: pointer; font-family: var(--font-mono, monospace);">
+            <i class="fa-solid fa-stop me-1"></i> Terminate
+          </button>
+          <span id="executionStageText" style="font-size: 12px; color: #94a3b8; font-family: var(--font-mono, monospace);">Stage 0/9</span>
+          <span id="executionProgressPercent" style="font-family: var(--font-mono, monospace); font-size: 15px; font-weight: 700; color: #00ff80;">0%</span>
+        </div>
+      </div>
+
+      <!-- Neon Progress Bar -->
+      <div style="width: 100%; height: 8px; background: rgba(255, 255, 255, 0.07); border-radius: 999px; overflow: hidden; position: relative; margin-bottom: 12px; border: 1px solid rgba(255, 255, 255, 0.1);">
+        <div id="executionProgressBar" style="width: 0%; height: 100%; background: linear-gradient(90deg, #00f3ff, #00ff80); box-shadow: 0 0 12px rgba(0, 243, 255, 0.7); transition: width 0.4s ease; border-radius: 999px;"></div>
+      </div>
+
+      <!-- Execution Stages Flow Ribbon -->
+      <div class="execution-flow-stages" id="executionFlowStages">
+        <div class="stage-pill status-pending" data-stage="ingestion">
+          <div class="stage-pill-top"><span class="stage-pill-num">01</span></div>
+          <div class="stage-pill-name">Architecture</div>
+        </div>
+        <div class="stage-pill status-pending" data-stage="xss">
+          <div class="stage-pill-top"><span class="stage-pill-num">02</span></div>
+          <div class="stage-pill-name">XSS Audit</div>
+        </div>
+        <div class="stage-pill status-pending" data-stage="sqli">
+          <div class="stage-pill-top"><span class="stage-pill-num">03</span></div>
+          <div class="stage-pill-name">SQL Injection</div>
+        </div>
+        <div class="stage-pill status-pending" data-stage="csrf">
+          <div class="stage-pill-top"><span class="stage-pill-num">04</span></div>
+          <div class="stage-pill-name">CSRF Flaws</div>
+        </div>
+        <div class="stage-pill status-pending" data-stage="idor">
+          <div class="stage-pill-top"><span class="stage-pill-num">05</span></div>
+          <div class="stage-pill-name">IDOR &amp; Authz</div>
+        </div>
+        <div class="stage-pill status-pending" data-stage="path_traversal">
+          <div class="stage-pill-top"><span class="stage-pill-num">06</span></div>
+          <div class="stage-pill-name">Traversal</div>
+        </div>
+        <div class="stage-pill status-pending" data-stage="auth">
+          <div class="stage-pill-top"><span class="stage-pill-num">07</span></div>
+          <div class="stage-pill-name">Auth Security</div>
+        </div>
+        <div class="stage-pill status-pending" data-stage="ssrf_upload">
+          <div class="stage-pill-top"><span class="stage-pill-num">08</span></div>
+          <div class="stage-pill-name">SSRF &amp; Upload</div>
+        </div>
+        <div class="stage-pill status-pending" data-stage="misconfig">
+          <div class="stage-pill-top"><span class="stage-pill-num">09</span></div>
+          <div class="stage-pill-name">Misconfig</div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 11.5px; color: #64748b; font-family: var(--font-mono, monospace); flex-wrap: wrap; gap: 6px;">
+        <span id="liveOperationStatus"><i class="fa-solid fa-terminal me-1"></i> Awaiting security pipeline initiation...</span>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="color: #38bdf8;"><i class="fa-solid fa-server me-1"></i> Background Server Process (Safe to leave page)</span>
+          <a id="viewDedicatedReportBtn" href="#" class="btn-ghost" style="display:none; padding: 2px 10px; font-size: 11px; text-decoration: none; color: #00f3ff; border-color: rgba(0, 243, 255, 0.4);">
+            <i class="fa-solid fa-arrow-up-right-from-square me-1"></i> Open Full Report
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal glass-card" id="terminal" aria-live="polite">
+      <div class="terminal-header">
+        <span class="terminal-title">◉ LIVE AGENT FEED</span>
+        <span class="terminal-jobid" id="jobIdLabel"></span>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <p class="term-line term-muted">// waiting for a scan to start...</p>
+      </div>
+    </div>
+
+    <div class="scorecard-wrap" id="scorecardWrap" hidden></div>
+
+    <!-- GitHub Push Banner -->
+    <div class="github-prompt-banner" id="githubPromptBanner" style="display:none; margin-top:20px; padding:20px 24px; background:linear-gradient(135deg, rgba(0, 243, 255, 0.12), rgba(157, 0, 255, 0.15)); border:1px solid #00f3ff; border-radius:10px; box-shadow:0 0 25px rgba(0, 243, 255, 0.25);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div style="font-size:28px; color:#00f3ff;" id="githubPromptIcon"><i class="fa-brands fa-github"></i></div>
+          <div>
+            <h4 style="margin:0; font-family:var(--font-display, 'Orbitron', sans-serif); color:#fff; font-size:15px; letter-spacing:0.04em;" id="githubPromptTitle">Ready to Push Secured Project to GitHub?</h4>
+            <p style="margin:4px 0 0 0; font-size:12.5px; color:#c0c9d6;" id="githubPromptSubtitle">Review identity, verified fixes, and upload directly to your repository with 1 click.</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" id="oneClickPushBannerBtn" class="btn-launch" disabled style="padding:10px 18px; font-size:13px; font-weight:700; background:linear-gradient(90deg, #00ff80, #00f3ff); color:#070913; opacity:0.5; cursor:not-allowed;" title="Auto-fix all vulnerabilities before pushing to GitHub">
+            <i class="fa-solid fa-bolt"></i> 1-Click Push to GitHub
+          </button>
+          <button type="button" id="goToGithubBtn" class="btn-ghost" disabled style="padding:10px 18px; font-size:13px; opacity:0.5; cursor:not-allowed;" title="Auto-fix all vulnerabilities before pushing to GitHub">
+            <i class="fa-solid fa-sliders"></i> Review &amp; Push
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="module2NextBanner" style="display:none;"></div>
+  </section>
+
+<!-- RIGHT: Findings & History Tabs -->
+  <aside class="findings-panel glass-panel" aria-label="Findings">
+    <div class="findings-header">
+      <div class="findings-header-top">
+        <div class="findings-title-wrap">
+          <i class="fa-solid fa-shield-halved findings-title-icon"></i>
+          <h2>Security Findings</h2>
+        </div>
+        <div class="findings-header-actions">
+          <a class="btn-ghost" id="m2FullPageReportBtn" href="#" target="_blank" style="display: none; padding: 6px 12px; font-size: 11px; text-decoration: none; border-color: rgba(0, 243, 255, 0.4); color: #00f3ff;" title="Open Full Page Security Report in New Tab">
+            <i class="fa-solid fa-file-shield me-1"></i> Full Page Report
+          </a>
+          <button type="button" class="btn-action-fix" id="fixAllBtn" style="display: none;" title="Auto-remediate all vulnerability findings in source code">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Fix All Code
+          </button>
+          <button type="button" class="btn-action-zip" id="downloadZipBtn" style="display: none;" title="Download fixed project source as ZIP">
+            <i class="fa-solid fa-file-zipper"></i> Download ZIP
+          </button>
+        </div>
+      </div>
+      <div class="severity-summary" id="severitySummary">
+        <span class="chip chip-critical" data-sev="critical" title="Critical Severity"><i class="fa-solid fa-circle-exclamation"></i> <strong>0</strong> Critical</span>
+        <span class="chip chip-high" data-sev="high" title="High Severity"><i class="fa-solid fa-triangle-exclamation"></i> <strong>0</strong> High</span>
+        <span class="chip chip-medium" data-sev="medium" title="Medium Severity"><i class="fa-solid fa-circle-half-stroke"></i> <strong>0</strong> Med</span>
+        <span class="chip chip-low" data-sev="low" title="Low Severity"><i class="fa-solid fa-circle-info"></i> <strong>0</strong> Low</span>
+        <span class="chip chip-info" data-sev="info" title="Informational"><i class="fa-solid fa-info"></i> <strong>0</strong> Info</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs: Live Findings vs Remediation History -->
+    <div class="findings-nav-tabs">
+      <button type="button" class="findings-tab-btn active" id="tabLiveFindingsBtn">
+        <i class="fa-solid fa-shield-virus"></i> Active Findings (<span id="activeFindingsCount">0</span>)
+      </button>
+      <button type="button" class="findings-tab-btn" id="tabRemediationHistoryBtn">
+        <i class="fa-solid fa-clock-rotate-left"></i> Verified History &amp; Regressions (<span id="historyRecordsCount">0</span>)
+      </button>
+    </div>
+
+    <div class="findings-list" id="findingsList">
+      <p class="empty-state">No findings yet. Launch a scan against an authorized target or upload code to populate this panel.</p>
+    </div>
+
+    <div class="remediation-history-container" id="remediationHistoryContainer" style="display: none;">
+      <div id="remediationHistoryList">
+        <p class="empty-state">No persistent remediation history recorded yet.</p>
+      </div>
+    </div>
+
+    <div class="history-section" style="margin-top:20px;">
+      <div class="history-header">
+        <h3>Recent Scan Jobs</h3>
+        <p class="section-note">Click any entry to open the saved report.</p>
+      </div>
+      <div id="module2HistoryList"><p class="section-note">Loading history...</p></div>
+    </div>
+  </aside>
+
+</main>
+</div><!-- /#panel-scanner -->
+
+<!-- ========================================================================= -->
+<!-- PANEL 2: 7-LAYER SOURCE CODE ANALYZER -->
+<!-- ========================================================================= -->
+<section class="m2-panel" id="panel-analyzer" style="display:none; max-width: 1480px; margin: 0 auto; width: 95%;">
+  <div class="ai-card" style="margin-bottom: 20px;">
+    <div class="ai-card-header">
+      <div>
+        <h3 style="margin:0; font-family:var(--font-display, 'Orbitron', sans-serif); color:#00f3ff; font-size:16px;">
+          <i class="fa-solid fa-code me-2"></i>CYVERION 2.0 — 7-Layer Multi-Language Code Analyzer
+        </h3>
+        <p style="margin:4px 0 0 0; font-size:12px; color:#8b9bb4;">
+          Deep source inspection combining AST syntax decomposition, taint data-flow tracing, and multi-class ML classification.
+        </p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <label style="font-size:12px; color:#94a3b8; font-family:var(--font-mono);">Language:</label>
+        <select id="analyzerLangSelect" style="background:#091221; border:1px solid rgba(0,243,255,0.3); color:#00f3ff; border-radius:6px; padding:6px 12px; font-family:var(--font-mono); font-size:12px;">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript / TypeScript</option>
+          <option value="java">Java (Spring / JDBC)</option>
+          <option value="php">PHP (Laravel / PDO)</option>
+          <option value="c">C / C++ (Native)</option>
+          <option value="go">Go (Golang)</option>
+          <option value="csharp">C# (.NET)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Presets bar -->
+    <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center;">
+      <span style="font-size:11.5px; color:#94a3b8; font-family:var(--font-mono);"><i class="fa-solid fa-bolt me-1"></i>Load Test Snippet:</span>
+      <button type="button" class="btn-ghost btn-sm preset-btn" data-preset="sqli" style="padding:4px 10px; font-size:11px;">SQL Injection (Python)</button>
+      <button type="button" class="btn-ghost btn-sm preset-btn" data-preset="xss" style="padding:4px 10px; font-size:11px;">DOM XSS (JavaScript)</button>
+      <button type="button" class="btn-ghost btn-sm preset-btn" data-preset="cmdi" style="padding:4px 10px; font-size:11px;">Command Injection (Python)</button>
+      <button type="button" class="btn-ghost btn-sm preset-btn" data-preset="traversal" style="padding:4px 10px; font-size:11px;">Path Traversal (Python)</button>
+      <button type="button" class="btn-ghost btn-sm preset-btn" data-preset="memory" style="padding:4px 10px; font-size:11px;">Buffer Overflow (C)</button>
+      <button type="button" class="btn-ghost btn-sm preset-btn" data-preset="safe" style="padding:4px 10px; font-size:11px; color:#00ff80; border-color:rgba(0,255,128,0.4);">Verified Safe Code</button>
+    </div>
+
+    <!-- Code Editor Box -->
+    <textarea id="analyzerCodeInput" style="width:100%; height:200px; background:#030712; border:1px solid rgba(0,243,255,0.25); border-radius:8px; padding:14px; font-family:var(--font-mono); font-size:12.5px; color:#00f3ff; line-height:1.5; resize:vertical;" placeholder="// Paste or type source code snippet here to test with CYVERION 2.0 7-Layer Detection Engine..."></textarea>
+
+    <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <button type="button" id="btnRun7LayerAnalysis" class="btn-launch" style="padding:10px 24px; font-size:13px; font-weight:700;">
+        <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Run 7-Layer Detection
+      </button>
+      <span id="analyzerScanStatus" style="font-family:var(--font-mono); font-size:12px; color:#94a3b8;">Ready to analyze code</span>
+    </div>
+  </div>
+
+  <!-- Real-time 7-Layer Results Container -->
+  <div id="analyzerResultsContainer" style="display:none; margin-bottom: 24px;"></div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- PANEL 3: AI TRAINING & CONTINUOUS LEARNING STUDIO -->
+<!-- ========================================================================= -->
+<section class="m2-panel" id="panel-training" style="display:none; max-width: 1480px; margin: 0 auto; width: 95%;">
+  <div class="ai-studio-grid">
+    <!-- Active Model Card -->
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <span style="font-family:var(--font-display); font-size:13px; color:#00f3ff; font-weight:700;"><i class="fa-solid fa-microchip me-1"></i>ACTIVE AI MODEL</span>
+        <span class="status-pill active" id="trainModelStatusBadge">ONLINE</span>
+      </div>
+      <div style="margin-bottom:12px;">
+        <div class="ai-stat-number" id="trainModelVersion">CYVERION-SEC-2.0</div>
+        <div style="font-size:11.5px; color:#94a3b8; font-family:var(--font-mono);" id="trainModelTrainedAt">Trained: Active Offline</div>
+      </div>
+      <div style="font-size:12px; color:#c0c9d6; line-height:1.6; margin-bottom:16px;">
+        <div><strong>Algorithm:</strong> Dual Engine (Scikit-learn + Pure Python TF-IDF Softmax)</div>
+        <div><strong>Supported Classes:</strong> <span id="trainModelClassesCount" style="color:#00ff80;">16</span> Security Categories</div>
+        <div><strong>In-Sample Accuracy:</strong> <span id="trainModelAccuracy" style="color:#00f3ff; font-weight:700;">100.0%</span></div>
+        <div><strong>Deployment Mode:</strong> 100% Offline / Zero-API-Key Required</div>
+      </div>
+      <button type="button" class="btn-launch w-100" id="btnRetrainModel" style="padding:10px; font-size:12px;">
+        <i class="fa-solid fa-rotate me-1"></i> Retrain Model &amp; Evaluate
+      </button>
+      <div id="trainProgressWrap" style="display:none; margin-top:12px;">
+        <div style="height:6px; background:rgba(255,255,255,0.1); border-radius:999px; overflow:hidden;">
+          <div id="trainProgressBar" style="width:0%; height:100%; background:linear-gradient(90deg, #00f3ff, #00ff80); transition:width 0.4s ease;"></div>
+        </div>
+        <span id="trainProgressText" style="font-size:11px; color:#00f3ff; font-family:var(--font-mono); display:block; margin-top:4px;">Training in progress...</span>
+      </div>
+    </div>
+
+    <!-- Dataset Manifest Card -->
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <span style="font-family:var(--font-display); font-size:13px; color:#00ff80; font-weight:700;"><i class="fa-solid fa-database me-1"></i>TRAINING DATASET</span>
+        <span style="font-size:11px; color:#8b9bb4; font-family:var(--font-mono);" id="trainDatasetVersion">v2.0 Curated</span>
+      </div>
+      <div style="margin-bottom:12px;">
+        <div class="ai-stat-number" style="color:#00ff80;" id="trainDatasetTotal">176</div>
+        <div style="font-size:11.5px; color:#94a3b8; font-family:var(--font-mono);">Multi-Language Curated Samples</div>
+      </div>
+      <div style="font-size:12px; color:#c0c9d6; line-height:1.6;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>Train Split (70%):</span> <strong id="trainSplitCount" style="color:#00f3ff;">123 samples</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>Validation Split (15%):</span> <strong id="valSplitCount" style="color:#00ff80;">26 samples</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+          <span>Held-Out Test Split (15%):</span> <strong id="testSplitCount" style="color:#ffcc00;">27 samples</strong>
+        </div>
+        <div style="font-size:11px; color:#94a3b8;">Source: NIST NVD, OWASP Benchmark, Juliet Test Suite, and verified repository CVEs.</div>
+      </div>
+    </div>
+
+    <!-- Continuous Learning Ledger -->
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <span style="font-family:var(--font-display); font-size:13px; color:#ffcc00; font-weight:700;"><i class="fa-solid fa-book-bookmark me-1"></i>CONTINUOUS LEARNING</span>
+        <span class="status-pill active" style="background:rgba(255,204,0,0.15); color:#ffcc00; border-color:rgba(255,204,0,0.3);">ACTIVE</span>
+      </div>
+      <div style="font-size:12px; color:#c0c9d6; line-height:1.7; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>False Positives Suppressed:</span> <strong id="clFpsCount" style="color:#ff5277;">0</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>Verified Fixes Approved:</span> <strong id="clFixesCount" style="color:#00ff80;">0</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <span>Quality Promotion Threshold:</span> <strong style="color:#00f3ff;">&gt;= 50.0% Benchmark F1</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span>Model Lineage Status:</span> <strong id="clLineageStatus" style="color:#00ff80;">PROMOTED</strong>
+        </div>
+      </div>
+      <div style="padding:10px; background:rgba(0,0,0,0.3); border-radius:8px; border:1px solid rgba(255,255,255,0.06); font-size:11px; color:#94a3b8; font-family:var(--font-mono);">
+        Feedback from the "False Positive" button and developer-approved fixes are automatically ingested to suppress false alarms on future scans.
+      </div>
+    </div>
+  </div>
+
+  <!-- Category & Language Distribution Chips -->
+  <div class="ai-card" style="margin-bottom:24px;">
+    <h4 style="margin:0 0 10px 0; font-family:var(--font-display); color:#00f3ff; font-size:13px;">Dataset Security Class Distribution (16 Categories)</h4>
+    <div id="trainCategoryChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    <h4 style="margin:16px 0 10px 0; font-family:var(--font-display); color:#00ff80; font-size:13px;">Supported Programming Languages (9 Languages)</h4>
+    <div id="trainLanguageChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+  </div>
+</section>
+
+<!-- ========================================================================= -->
+<!-- PANEL 4: MODEL PERFORMANCE & BENCHMARK MATRIX -->
+<!-- ========================================================================= -->
+<section class="m2-panel" id="panel-metrics" style="display:none; max-width: 1480px; margin: 0 auto; width: 95%;">
+  <!-- Top 4 Benchmark Metric Cards -->
+  <div class="ai-studio-grid">
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <span style="font-size:12px; color:#94a3b8; font-family:var(--font-mono);">TEST BENCHMARK ACCURACY</span>
+        <i class="fa-solid fa-bullseye" style="color:#00f3ff;"></i>
+      </div>
+      <div class="ai-stat-number" id="metricAccuracy">51.85%</div>
+      <div style="font-size:11px; color:#8b9bb4; font-family:var(--font-mono); margin-top:4px;">Evaluated on independent unseen test split</div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <span style="font-size:12px; color:#94a3b8; font-family:var(--font-mono);">MACRO F1-SCORE</span>
+        <i class="fa-solid fa-chart-pie" style="color:#00ff80;"></i>
+      </div>
+      <div class="ai-stat-number" style="color:#00ff80;" id="metricF1">45.71%</div>
+      <div style="font-size:11px; color:#8b9bb4; font-family:var(--font-mono); margin-top:4px;">Harmonic mean across 16 categories</div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <span style="font-size:12px; color:#94a3b8; font-family:var(--font-mono);">MACRO PRECISION / RECALL</span>
+        <i class="fa-solid fa-scale-balanced" style="color:#ffcc00;"></i>
+      </div>
+      <div class="ai-stat-number" style="color:#ffcc00;" id="metricPrecRec">46.4% / 53.1%</div>
+      <div style="font-size:11px; color:#8b9bb4; font-family:var(--font-mono); margin-top:4px;">Balanced precision and recall</div>
+    </div>
+
+    <div class="ai-card">
+      <div class="ai-card-header">
+        <span style="font-size:12px; color:#94a3b8; font-family:var(--font-mono);">AST PATCH SYNTAX VALIDITY</span>
+        <i class="fa-solid fa-check-double" style="color:#00ff80;"></i>
+      </div>
+      <div class="ai-stat-number" style="color:#00ff80;" id="metricPatchValidity">100.0%</div>
+      <div style="font-size:11px; color:#8b9bb4; font-family:var(--font-mono); margin-top:4px;">Generated patches compile with valid AST</div>
+    </div>
+  </div>
+
+  <!-- Category Performance Table -->
+  <div class="ai-card" style="margin-bottom:24px;">
+    <div class="ai-card-header">
+      <h4 style="margin:0; font-family:var(--font-display); color:#00f3ff; font-size:14px;">
+        <i class="fa-solid fa-table-cells me-2"></i>Per-Category Benchmark Evaluation (16 Classes)
+      </h4>
+      <button type="button" class="btn-ghost btn-sm" id="btnRefreshMetrics" style="padding:4px 12px; font-size:11px;">
+        <i class="fa-solid fa-arrows-rotate me-1"></i> Refresh Benchmark
+      </button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="benchmark-table" id="benchmarkCategoryTable">
+        <thead>
+          <tr>
+            <th>Category / CWE</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>True Positives</th>
+            <th>False Positives</th>
+            <th>Support</th>
+          </tr>
+        </thead>
+        <tbody id="benchmarkCategoryTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Finding detail modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="findingModal">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-head">
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span class="modal-severity" id="modalSeverity">HIGH</span>
+        <span class="cvss-badge cvss-critical" id="modalCvssBadge" style="display: none;">CVSS 9.8</span>
+        <span class="layer-badge layer-badge-ml" id="modalConfidenceTierBadge" style="display: none;">CONFIRMED</span>
+        <span class="lifecycle-badge lifecycle-open" id="modalLifecycleBadge">OPEN</span>
+        <span class="fp-badge" id="modalFpBadge" title="Vulnerability Fingerprint">FP: 0x...</span>
+      </div>
+      <h3 id="modalTitle" style="margin-top: 6px;">Finding title</h3>
+      <p class="modal-meta" id="modalMeta">agent — CWE-89</p>
+      <!-- 7-Layer Detection Badges -->
+      <div id="modalLayerBadges" style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px;"></div>
+    </div>
+    <p class="modal-desc" id="modalDesc"></p>
+
+    <!-- CYVERION 2.0 Threat Reasoning Block -->
+    <div class="code-block" id="modalReasoningBlock" style="display: none; background: rgba(0, 243, 255, 0.03); border: 1px solid rgba(0, 243, 255, 0.25);">
+      <div class="code-label" style="color: #00f3ff; display: flex; justify-content: space-between;">
+        <span><i class="fa-solid fa-brain me-1"></i> CYVERION 2.0 AI Threat Reasoning</span>
+        <span id="modalCvssVectorLabel" style="color: #00ff80; font-family: var(--font-mono); font-size: 11px;"></span>
+      </div>
+      <div style="font-size: 12px; line-height: 1.6; color: #cbd5e1; padding: 4px 0;">
+        <div style="margin-bottom: 6px;"><strong style="color: #ff5277;">Root Cause:</strong> <span id="modalRootCause"></span></div>
+        <div style="margin-bottom: 6px;"><strong style="color: #00f3ff;">Potential Impact:</strong> <span id="modalImpact"></span></div>
+        <div><strong style="color: #ffcc00;">Verification Procedure:</strong> <span id="modalVerification"></span></div>
+      </div>
+    </div>
+
+    <div class="code-block" id="modalEvidenceBlock">
+      <div class="code-label" id="modalEvidenceLabel">Vulnerable Code / Live Evidence</div>
+      <pre id="modalEvidence"></pre>
+    </div>
+
+    <!-- Unified Diff Block -->
+    <div class="code-block" id="modalDiffBlock" hidden>
+      <div class="code-label" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i class="fa-solid fa-code-compare"></i> Unified Security Diff Patch</span>
+        <span style="font-size:10.5px; color:#00f3ff;">Minimal surgical change</span>
+      </div>
+      <div class="diff-viewer" id="modalDiffViewer"></div>
+    </div>
+
+    <div class="code-block" id="modalFixBlock" hidden>
+      <div class="code-label" style="display: flex; justify-content: space-between; align-items: center;">
+        <span>Suggested Fix (editable — tweak variable names/code before applying)</span>
+      </div>
+      <textarea id="modalFixTextarea" class="modal-fix-textarea" autocomplete="off" spellcheck="false"></textarea>
+      <div style="margin-top: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <button type="button" class="btn-fix" id="applyFixBtn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Apply Fix
+        </button>
+        <button type="button" class="btn-verify" id="verifyFixBtn">
+          <i class="fa-solid fa-check-double"></i> Verify Fix
+        </button>
+        <button type="button" class="btn-fp" id="markFpBtn" title="Suppress finding as false positive for this code fingerprint">
+          <i class="fa-solid fa-ban"></i> False Positive
+        </button>
+        <span id="fixStatusMsg" style="font-family: var(--font-mono); font-size: 12px;"></span>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-label">Recommendation</div>
+      <p id="modalRecommendation" class="modal-recommendation"></p>
+    </div>
+
+    <div class="assistant-card" id="assistantCard">
+      <div class="assistant-head">
+        <div>
+          <div class="assistant-title"><i class="fa-solid fa-shield-halved" style="color:#00f3ff; margin-right:5px;"></i> CYVERION Security AI (CYVERION-SEC-1.0)</div>
+          <div class="assistant-subtitle">Autonomous Security Reasoning · AST Code Graph · RAG Mitigation Engine</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span class="assistant-status" id="assistantRagBadge" style="background: rgba(0,243,255,0.12); color: #00f3ff; border: 1px solid rgba(0,243,255,0.35); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;"><i class="fa-solid fa-book-bookmark me-1"></i>RAG Active</span>
+          <span class="assistant-status" id="assistantStatusBadge" style="background: rgba(0,255,128,0.15); color: #00ff80; border: 1px solid rgba(0,255,128,0.4); padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">⚡ On-Device AI</span>
+        </div>
+      </div>
+
+      <div class="assistant-chat" id="assistantChat">
+        <div class="assistant-bubble assistant-bubble-bot">CYVERION Security AI is ready. You can instruct me to explain threat vectors, generate minimal verified patches, adapt fixes under user constraints ("Keep API unchanged", "Don't modify database"), or produce alternative defense-in-depth solutions.</div>
+      </div>
+
+      <div class="assistant-actions">
+        <button type="button" class="assistant-pill" data-prompt="Explain this issue and why it is exploitable"><i class="fa-solid fa-triangle-exclamation me-1"></i>Explain Threat</button>
+        <button type="button" class="assistant-pill" data-prompt="Fix this without changing the API signature"><i class="fa-solid fa-lock me-1"></i>Preserve API</button>
+        <button type="button" class="assistant-pill" data-prompt="Give me a minimal surgical patch without database changes"><i class="fa-solid fa-code-commit me-1"></i>Zero DB Change</button>
+        <button type="button" class="assistant-pill" data-prompt="Suggest an alternative defense-in-depth fix"><i class="fa-solid fa-shield-virus me-1"></i>Alternative Fix</button>
+        <button type="button" class="assistant-pill" data-prompt="How should this fix be verified and regression-tested?"><i class="fa-solid fa-check-double me-1"></i>Verification Plan</button>
+      </div>
+
+      <form class="assistant-form" id="assistantForm">
+        <input type="text" id="assistantInput" placeholder="Enter instructions (e.g. 'keep API unchanged', 'make smallest diff', 'verify fix')..." autocomplete="off">
+        <button type="submit"><i class="fa-solid fa-paper-plane me-1"></i>Ask AI</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/cyber-bg.js"></script>
+<script src="js/activity-logger.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/folder-storage.js"></script>
+<script src="js/module-flow.js"></script>
+<script src="js/module2.js"></script>
+</body>
+</html>

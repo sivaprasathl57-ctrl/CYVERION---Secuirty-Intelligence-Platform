@@ -1,0 +1,234 @@
+id,category,language,code
+CYV-2.0-00149,insecure_deserialization,php,$obj = unserialize(base64_decode($_POST['data']));
+CYV-2.0-00037,command_injection,php,system('convert ' . $uploaded_img . ' -resize 100x100 ' . $thumb);
+CYV-2.0-00016,sql_injection,csharp,"SqlCommand cmd = new SqlCommand(""SELECT * FROM Users WHERE UserName = '"" + userName + ""'"", conn);"
+CYV-2.0-00125,secure_code,javascript,"const safe = path.resolve(BASE_DIR, filename);
+if (!safe.startsWith(BASE_DIR)) throw new Error('Access denied');"
+CYV-2.0-00014,sql_injection,php,"DB::select(""SELECT * FROM users WHERE email = '"" . $request->input('email') . ""'"");"
+CYV-2.0-00156,insecure_file_upload,python,fs.save(f'/static/uploads/{uploaded_file.filename}')
+CYV-2.0-00129,secure_code,c,"char buffer[64];
+strncpy(buffer, user_input, sizeof(buffer) - 1);
+buffer[sizeof(buffer) - 1] = '\0';"
+CYV-2.0-00122,secure_code,javascript,const cleanHtml = DOMPurify.sanitize(userInput);
+CYV-2.0-00104,info_exposure,python,logging.info(f'User login attempt: {username} password: {password}')
+CYV-2.0-00020,xss,javascript,$('#output').html(decodeURIComponent(window.location.search));
+CYV-2.0-00103,info_exposure,python,"except Exception as e:
+    return jsonify({'error': str(e), 'traceback': traceback.format_exc()}), 500"
+CYV-2.0-00043,path_traversal,javascript,"res.sendFile(path.join(__dirname, 'public/docs', req.query.file));"
+CYV-2.0-00026,xss,php,echo '<p>Comment: ' . $_POST['comment'] . '</p>';
+CYV-2.0-00003,sql_injection,python,cursor.execute('DELETE FROM orders WHERE order_id = %s' % order_param)
+CYV-2.0-00114,secure_code,python,"cursor.execute('SELECT * FROM users WHERE username = %s', (username,))"
+CYV-2.0-00134,sql_injection,javascript,"// Knex raw injection
+knex.raw(`SELECT balance FROM wallets WHERE user_id = ${req.body.userId}`);"
+CYV-2.0-00153,idor,javascript,"app.delete('/api/card/:cardId', async (req, res) => { await CreditCard.findByIdAndDelete(req.params.cardId); });"
+CYV-2.0-00157,insecure_file_upload,javascript,"fs.writeFileSync(path.join(__dirname, 'uploads', req.files.file.name), req.files.file.data);"
+CYV-2.0-00167,memory_safety,c,"int* arr = (int*)malloc(10 * sizeof(int));
+free(arr);
+free(arr);  // Double free"
+CYV-2.0-00054,insecure_deserialization,java,"ObjectInputStream ois = new ObjectInputStream(clientSocket.getInputStream());
+Object obj = ois.readObject();"
+CYV-2.0-00137,xss,javascript,document.querySelector('#profile-bio').innerHTML = userBio;
+CYV-2.0-00143,command_injection,java,"ProcessBuilder pb = new ProcessBuilder(""bash"", ""-c"", ""ls "" + folderName);"
+CYV-2.0-00045,path_traversal,php,include($_GET['page'] . '.php');
+CYV-2.0-00031,command_injection,python,os.system('ping -c 4 ' + target_ip)
+CYV-2.0-00053,insecure_deserialization,php,$user = unserialize($_COOKIE['session_data']);
+CYV-2.0-00061,auth_vulnerability,javascript,if (req.body.role === 'admin') { req.session.isAdmin = true; }
+CYV-2.0-00173,secure_code,java,"ProcessBuilder pb = new ProcessBuilder(""git"", ""diff"", ""--stat"");"
+CYV-2.0-00172,secure_code,javascript,"element.setAttribute('data-id', String(userId));"
+CYV-2.0-00050,insecure_deserialization,python,"data = yaml.load(user_input_yaml, Loader=yaml.Loader)"
+CYV-2.0-00062,auth_vulnerability,php,if ($_POST['password'] == $user['password']) { $_SESSION['auth'] = true; }
+CYV-2.0-00171,secure_code,javascript,const cleanText = escapeHtml(inputString);
+CYV-2.0-00166,memory_safety,c,"char dest[32];
+strcat(dest, untrusted_src);  // Potential buffer overflow"
+CYV-2.0-00070,csrf,javascript,app.use(cookieParser()); // csrf protection missing across transaction routes
+CYV-2.0-00119,secure_code,python,data = yaml.safe_load(user_yaml_text)
+CYV-2.0-00095,weak_cryptography,javascript,const resetToken = Math.random().toString(36).substring(2);
+CYV-2.0-00135,sql_injection,php,"$mysqli->query(""UPDATE accounts SET status = 1 WHERE id = "" . $_POST['id']);"
+CYV-2.0-00079,ssrf,java,"URL url = new URL(request.getParameter(""url""));
+InputStream in = url.openStream();"
+CYV-2.0-00065,idor,javascript,"router.get('/api/documents/:id', async (req, res) => {
+  const doc = await Document.findById(req.params.id);
+  res.json(doc);
+});"
+CYV-2.0-00001,sql_injection,python,cursor.execute('SELECT * FROM users WHERE username = ' + user_input)
+CYV-2.0-00112,memory_safety,cpp,"char* ptr = (char*)malloc(size);
+free(ptr);
+ptr[0] = 'A';  // Use-After-Free"
+CYV-2.0-00017,sql_injection,c,"char sql[512];
+sprintf(sql, ""SELECT * FROM users WHERE username = '%s' AND pass = '%s'"", user, pass);
+sqlite3_exec(db, sql, 0, 0, &err);"
+CYV-2.0-00066,idor,php,$record = $db->query('SELECT * FROM medical_records WHERE patient_id = ' . $_GET['id']);
+CYV-2.0-00120,secure_code,python,token = secrets.token_hex(32)  # cryptographically secure randomness
+CYV-2.0-00106,info_exposure,php,"ini_set('display_errors', 1);
+error_reporting(E_ALL);"
+CYV-2.0-00105,info_exposure,javascript,"console.log('User SSN:', req.body.ssn, 'Card:', req.body.cardNumber);"
+CYV-2.0-00126,secure_code,java,"PreparedStatement ps = conn.prepareStatement(""SELECT * FROM users WHERE id = ?"");
+ps.setLong(1, userId);"
+CYV-2.0-00100,security_misconfig,python,"requests.get(target_url, verify=False)"
+CYV-2.0-00039,command_injection,go,"cmd := exec.Command(""sh"", ""-c"", fmt.Sprintf(""ping %s"", ip))
+cmd.Run()"
+CYV-2.0-00127,secure_code,java,"String encoded = ESAPI.encoder().encodeForHTML(request.getParameter(""name""));"
+CYV-2.0-00044,path_traversal,javascript,"fs.readFile('/var/app/reports/' + req.params.reportId, 'utf8', (err, data) => {});"
+CYV-2.0-00142,command_injection,javascript,"child_process.spawn('sh', ['-c', userShellCmd], { shell: true });"
+CYV-2.0-00133,sql_injection,python,"# Flask SQLAlchemy text format
+db.session.execute(text(f'DELETE FROM tokens WHERE id = {token_id}'))"
+CYV-2.0-00075,ssrf,python,httpx.get(request.json['avatar_url'])  # Unvalidated SSRF sink
+CYV-2.0-00139,xss,python,Markup('<div>' + request.form.get('comment') + '</div>')
+CYV-2.0-00084,insecure_file_upload,php,"move_uploaded_file($_FILES['file']['tmp_name'], 'uploads/' . $_FILES['file']['name']);"
+CYV-2.0-00004,sql_injection,python,db.engine.execute('SELECT balance FROM bank_accounts WHERE acc_no = ' + account_number)
+CYV-2.0-00101,security_misconfig,javascript,process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+CYV-2.0-00123,secure_code,javascript,element.textContent = userMessage;
+CYV-2.0-00067,idor,java,"public Order getOrder(@RequestParam Long orderId) {
+  return orderRepository.findById(orderId).orElse(null);
+}"
+CYV-2.0-00033,command_injection,python,"subprocess.check_output(f'traceroute {host}', shell=True)"
+CYV-2.0-00131,secure_code,html,"<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title></head>
+<body>
+  <header><h1>Cyber Shield</h1></header>
+  <main>{{ user.name }}</main>
+</body>
+</html>"
+CYV-2.0-00015,sql_injection,go,"db.Query(fmt.Sprintf(""SELECT id, name FROM users WHERE role = '%s'"", userRole))"
+CYV-2.0-00154,ssrf,python,"requests.post(data['callback_url'], json={'status': 'ok'})"
+CYV-2.0-00080,ssrf,go,"resp, err := http.Get(r.URL.Query().Get(""feed_url""))"
+CYV-2.0-00055,insecure_deserialization,csharp,"BinaryFormatter formatter = new BinaryFormatter();
+object data = formatter.Deserialize(stream);"
+CYV-2.0-00094,weak_cryptography,python,"reset_token = random.randint(100000, 999999)  # Predictable pseudo-random"
+CYV-2.0-00128,secure_code,php,"$stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email');
+$stmt->execute(['email' => $email]);"
+CYV-2.0-00018,xss,javascript,"element.innerHTML = '<div class=""result"">' + userSearchQuery + '</div>';"
+CYV-2.0-00034,command_injection,javascript,"child_process.exec('nslookup ' + domainName, (err, stdout) => {});"
+CYV-2.0-00019,xss,javascript,"document.write('Welcome back, ' + location.hash.substring(1));"
+CYV-2.0-00151,auth_vulnerability,javascript,if (user.password === req.body.password) { res.send('Logged in'); }
+CYV-2.0-00158,hardcoded_secrets,python,GITHUB_ACCESS_TOKEN = 'ghp_SampleToken1234567890abcdef'
+CYV-2.0-00064,idor,python,"invoice = Invoice.query.filter_by(id=request.json['invoice_id']).first()
+invoice.delete()"
+CYV-2.0-00077,ssrf,javascript,fetch(req.body.imageUrl).then(r => r.blob());
+CYV-2.0-00081,insecure_file_upload,python,"file.save(os.path.join(UPLOAD_FOLDER, file.filename))  # direct client filename"
+CYV-2.0-00073,ssrf,python,resp = requests.get(request.args.get('webhook_url'))
+CYV-2.0-00028,xss,java,"response.getWriter().write(""<div>Welcome "" + request.getParameter(""name"") + ""</div>"");"
+CYV-2.0-00124,secure_code,javascript,"db.query('SELECT * FROM users WHERE id = $1', [userId]);"
+CYV-2.0-00136,sql_injection,csharp,"var query = context.Database.SqlQuery<Account>(""SELECT * FROM Accounts WHERE AccNum = '"" + accNum + ""'"");"
+CYV-2.0-00052,insecure_deserialization,javascript,const obj = serialize.unserialize(req.cookies.profile);
+CYV-2.0-00148,insecure_deserialization,java,"XMLDecoder decoder = new XMLDecoder(inputStream);
+Object result = decoder.readObject();"
+CYV-2.0-00005,sql_injection,python,result = db.session.execute('SELECT * FROM customers WHERE name = \'' + search_term + '\'')
+CYV-2.0-00116,secure_code,python,"safe_path = os.path.abspath(os.path.join(BASE_DIR, filename))
+if safe_path.startswith(BASE_DIR):
+    with open(safe_path, 'r') as f: return f.read()"
+CYV-2.0-00163,security_misconfig,javascript,const agent = new https.Agent({ rejectUnauthorized: false });
+CYV-2.0-00042,path_traversal,python,"return send_from_directory('/static/files', request.args.get('path'))"
+CYV-2.0-00175,secure_code,c,"if (len < sizeof(dest)) { strncpy(dest, src, sizeof(dest) - 1); dest[sizeof(dest)-1] = 0; }"
+CYV-2.0-00145,path_traversal,javascript,fs.createReadStream('./files/' + req.query.path).pipe(res);
+CYV-2.0-00096,weak_cryptography,java,"MessageDigest md = MessageDigest.getInstance(""MD5"");
+md.update(password.getBytes());"
+CYV-2.0-00102,security_misconfig,javascript,"res.header('Access-Control-Allow-Origin', '*');
+res.header('Access-Control-Allow-Credentials', 'true');"
+CYV-2.0-00113,memory_safety,cpp,"memcpy(dest, src, untrusted_len);  // Unbounded memory copy"
+CYV-2.0-00160,weak_cryptography,python,token = hashlib.sha1(user_password.encode()).hexdigest()
+CYV-2.0-00147,insecure_deserialization,python,session_state = pickle.loads(request.cookies.get('session_data'))
+CYV-2.0-00132,sql_injection,python,"# Django raw query
+User.objects.raw('SELECT * FROM auth_user WHERE username = %s' % username)"
+CYV-2.0-00069,csrf,python,"resp.set_cookie('session_id', sid)  # missing samesite and secure flags"
+CYV-2.0-00022,xss,javascript,"document.body.insertAdjacentHTML('beforeend', '<div class=""alert"">' + message + '</div>');"
+CYV-2.0-00117,secure_code,python,"bcrypt.checkpw(password.encode('utf-8'), user.password_hash)"
+CYV-2.0-00078,ssrf,php,$content = file_get_contents($_POST['remote_url']);
+CYV-2.0-00010,sql_injection,java,"Statement stmt = conn.createStatement();
+ResultSet rs = stmt.executeQuery(""SELECT * FROM users WHERE name = '"" + name + ""'"");"
+CYV-2.0-00083,insecure_file_upload,javascript,req.files.avatar.mv('/var/www/html/uploads/' + req.files.avatar.name);
+CYV-2.0-00146,path_traversal,php,file_get_contents('../../templates/' . $_GET['view']);
+CYV-2.0-00090,hardcoded_secrets,java,"private static final String API_TOKEN = ""ghp_abcdefghijklmnopqrstuvwxyz0123456789"";"
+CYV-2.0-00035,command_injection,javascript,child_process.execSync(`git clone ${req.body.repoUrl}`);
+CYV-2.0-00086,hardcoded_secrets,python,AWS_SECRET_ACCESS_KEY = 'AKIAIOSFODNN7EXAMPLEKEY123'
+CYV-2.0-00141,command_injection,python,os.popen('grep ' + search_term + ' /data/records.txt')
+CYV-2.0-00046,path_traversal,php,readfile('/var/www/html/downloads/' . $_GET['download']);
+CYV-2.0-00048,path_traversal,go,"http.ServeFile(w, r, ""./public/"" + r.URL.Query().Get(""name""))"
+CYV-2.0-00159,hardcoded_secrets,javascript,const DB_PASSWORD = 'super_secret_db_password_prod';
+CYV-2.0-00047,path_traversal,java,"File file = new File(""/var/data/files/"" + request.getParameter(""doc""));
+FileInputStream fis = new FileInputStream(file);"
+CYV-2.0-00107,info_exposure,java,e.printStackTrace(response.getWriter());
+CYV-2.0-00082,insecure_file_upload,python,uploaded.save(f'/var/www/uploads/{uploaded.filename}')
+CYV-2.0-00059,auth_vulnerability,python,"def verify_login(u, p):
+    return p == db.get_user(u).password  # plain text password match"
+CYV-2.0-00170,secure_code,python,"if not re.match(r'^[a-zA-Z0-9_-]+\.png$', filename): raise ValueError()"
+CYV-2.0-00049,insecure_deserialization,python,obj = pickle.loads(user_uploaded_bytes)
+CYV-2.0-00013,sql_injection,php,"$query = ""SELECT * FROM users WHERE username = '"".$_GET['user'].""'"";
+$db->query($query);"
+CYV-2.0-00111,memory_safety,c,printf(user_supplied_format_string);  // Format string vulnerability
+CYV-2.0-00121,secure_code,python,"account = Account.objects.filter(id=acc_id, user_id=current_user.id).first()"
+CYV-2.0-00110,memory_safety,c,"char line[256];
+gets(line);  // gets is inherently unsafe"
+CYV-2.0-00011,sql_injection,java,"PreparedStatement ps = conn.prepareStatement(""SELECT * FROM users WHERE id = "" + userId);"
+CYV-2.0-00038,command_injection,java,"Runtime.getRuntime().exec(""sh -c /scripts/backup.sh "" + userParam);"
+CYV-2.0-00099,security_misconfig,python,DEBUG = True; ALLOWED_HOSTS = ['*']
+CYV-2.0-00030,xss,csharp,@Html.Raw(Model.UserSuppliedBio)
+CYV-2.0-00085,insecure_file_upload,java,"file.transferTo(new File(""/uploads/"" + file.getOriginalFilename()));"
+CYV-2.0-00006,sql_injection,javascript,"db.query('SELECT * FROM products WHERE category = ""' + req.query.category + '""');"
+CYV-2.0-00176,secure_code,html,"<form method=""POST"" action=""/login"">
+  {% csrf_token %}
+  <input type=""text"" name=""user"">
+</form>"
+CYV-2.0-00091,hardcoded_secrets,go,"const ApiKey = ""AIzaSyD-sample-google-api-key-998877"""
+CYV-2.0-00138,xss,javascript,"v-html=""rawUserContent"""
+CYV-2.0-00074,ssrf,python,urllib.request.urlopen(user_provided_url)
+CYV-2.0-00093,weak_cryptography,python,"cipher = DES.new(secret_key, DES.MODE_ECB)"
+CYV-2.0-00076,ssrf,javascript,axios.get(req.query.targetUrl).then(response => res.send(response.data));
+CYV-2.0-00021,xss,javascript,<div dangerouslySetInnerHTML={{ __html: userProvidedHtml }} />
+CYV-2.0-00097,weak_cryptography,php,$hash = md5($user_password);
+CYV-2.0-00032,command_injection,python,"subprocess.Popen('cat /var/log/' + log_name, shell=True)"
+CYV-2.0-00118,secure_code,python,"jwt.decode(token, SECRET_KEY, algorithms=['HS256'])"
+CYV-2.0-00012,sql_injection,java,"entityManager.createNativeQuery(""SELECT * FROM accounts WHERE iban = '"" + iban + ""'"").getResultList();"
+CYV-2.0-00068,csrf,python,"@csrf_exempt
+@app.route('/api/account/transfer', methods=['POST'])
+def transfer(): pass"
+CYV-2.0-00089,hardcoded_secrets,javascript,const STRIPE_SECRET_KEY = 'sk_live_51OzTestKey9876543210';
+CYV-2.0-00092,weak_cryptography,python,hashed_pass = hashlib.md5(password.encode()).hexdigest()
+CYV-2.0-00025,xss,python,{{ user_input | safe }}
+CYV-2.0-00098,security_misconfig,python,"app.run(debug=True, host='0.0.0.0')"
+CYV-2.0-00162,security_misconfig,python,ssl._create_default_https_context = ssl._create_unverified_context
+CYV-2.0-00169,secure_code,python,app.config['DEBUG'] = False
+CYV-2.0-00087,hardcoded_secrets,python,JWT_SECRET = 'super_secret_jwt_key_cyverion_2026'
+CYV-2.0-00161,weak_cryptography,javascript,"const key = crypto.createCipher('des-ecb', password);"
+CYV-2.0-00040,command_injection,c,"char cmd[256];
+snprintf(cmd, sizeof(cmd), ""ls %s"", user_dir);
+system(cmd);"
+CYV-2.0-00150,auth_vulnerability,python,"claims = jwt.decode(token, options={'verify_signature': False})"
+CYV-2.0-00088,hardcoded_secrets,python,DATABASE_URL = 'postgres://postgres:admin_pass_123@localhost:5432/db'
+CYV-2.0-00165,info_exposure,javascript,"res.status(500).json({ error: err.message, stack: err.stack });"
+CYV-2.0-00041,path_traversal,python,"with open('/var/www/uploads/' + filename, 'r') as f:
+    content = f.read()"
+CYV-2.0-00002,sql_injection,python,"query = f'SELECT id, email, password FROM accounts WHERE id = {user_id}'
+db.execute(query)"
+CYV-2.0-00072,csrf,java,http.csrf().disable(); // Spring Security CSRF protection globally disabled
+CYV-2.0-00115,secure_code,python,"subprocess.run(['ping', '-c', '4', ip], check=True, shell=False)"
+CYV-2.0-00057,auth_vulnerability,python,"jwt.decode(token, SECRET_KEY, algorithms=['none', 'HS256'])"
+CYV-2.0-00108,memory_safety,c,"char buffer[64];
+strcpy(buffer, user_input);  // Buffer overflow vulnerability"
+CYV-2.0-00168,secure_code,python,filename = werkzeug.utils.secure_filename(uploaded_file.filename)
+CYV-2.0-00051,insecure_deserialization,python,parsed = _pickle.loads(base64.b64decode(token))
+CYV-2.0-00144,path_traversal,python,data = open(f'/srv/media/{requested_asset}').read()
+CYV-2.0-00174,secure_code,php,"$safe_id = filter_var($_GET['id'], FILTER_VALIDATE_INT);"
+CYV-2.0-00155,ssrf,javascript,"http.get(req.body.targetUrl, (response) => {});"
+CYV-2.0-00130,secure_code,c,"snprintf(dest, sizeof(dest), ""%s"", user_str);"
+CYV-2.0-00060,auth_vulnerability,javascript,"jwt.verify(token, secret, { algorithms: ['none', 'HS256'] });"
+CYV-2.0-00056,auth_vulnerability,python,"jwt.decode(token, verify=False)"
+CYV-2.0-00024,xss,python,return render_template_string('<h1>Hello ' + request.args.get('name') + '</h1>')
+CYV-2.0-00008,sql_injection,javascript,prisma.$queryRawUnsafe(`SELECT * FROM users WHERE email = '${email}'`);
+CYV-2.0-00009,sql_injection,javascript,"sequelize.query('SELECT * FROM users WHERE username = ""' + req.body.username + '""');"
+CYV-2.0-00109,memory_safety,c,"char buf[128];
+sprintf(buf, ""User greeting: %s"", input_string);"
+CYV-2.0-00152,idor,python,order = Order.query.get(request.args.get('order_id'))  # missing current_user check
+CYV-2.0-00023,xss,javascript,window.location.href = 'javascript:' + userProvidedUrl;
+CYV-2.0-00140,xss,php,"printf('<span class=""user-tag"">%s</span>', $_GET['tag']);"
+CYV-2.0-00027,xss,php,{!! $userProvidedComment !!}
+CYV-2.0-00036,command_injection,php,shell_exec('curl -s ' . $user_supplied_url);
+CYV-2.0-00058,auth_vulnerability,python,"if username == 'admin' and password == 'admin123':
+    session['is_admin'] = True"
+CYV-2.0-00063,idor,python,"account = Account.objects.get(id=request.GET['account_id'])
+return jsonify(account.to_dict())"
+CYV-2.0-00071,csrf,javascript,"res.cookie('token', jwtToken, { httpOnly: true }); // missing sameSite attribute"
+CYV-2.0-00007,sql_injection,javascript,connection.query(`SELECT * FROM customers WHERE name LIKE '%${searchTerm}%'`);
+CYV-2.0-00029,xss,go,"w.Write([]byte(fmt.Sprintf(""<p>Feedback: %s</p>"", r.URL.Query().Get(""msg""))))"
+CYV-2.0-00164,info_exposure,python,print(f'User registered password: {plain_password}')
